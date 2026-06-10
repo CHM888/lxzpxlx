@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>连鑫 · 个人档案</title>
+    <style>
+        :root {
+            --bg: #080810; --card: #111122; --card2: #161630; --border: #1e1e44;
+            --text: #e2e2f0; --dim: #8888b0; --muted: #5a5a80;
+            --gold: #e8b830; --gold-glow: rgba(232,184,48,0.25);
+            --pink: #ff6b9d; --pink-glow: rgba(255,107,157,0.25);
+            --cyan: #0cc8e8; --green: #2ecc71; --red: #e74c3c;
+            --radius: 18px; --radius-sm: 12px; --max-w: 800px;
+        }
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+        body{
+            font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+            background:var(--bg);color:var(--text);line-height:1.72;-webkit-font-smoothing:antialiased;
+            min-height:100vh;position:relative;
+        }
+        body::before{
+            content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+            background:
+                radial-gradient(ellipse 600px 400px at 30% 10%, rgba(232,184,48,0.04) 0%, transparent 70%),
+                radial-gradient(ellipse 500px 500px at 75% 35%, rgba(255,107,157,0.04) 0%, transparent 70%),
+                radial-gradient(ellipse 400px 300px at 40% 70%, rgba(12,200,232,0.03) 0%, transparent 70%);
+        }
+        ::-webkit-scrollbar{width:8px}
+        ::-webkit-scrollbar-track{background:var(--bg)}
+        ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold),var(--pink));border-radius:4px}
+        .nav{position:sticky;top:0;z-index:200;background:rgba(8,8,16,0.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+        .nav-inner{max-width:var(--max-w);margin:0 auto;padding:0 18px;display:flex;align-items:center;justify-content:space-between;height:50px}
+        .nav-logo{font-weight:800;font-size:1rem;letter-spacing:0.06em;background:linear-gradient(135deg,var(--gold),#f5d060);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .nav-links{display:flex;gap:2px;list-style:none}
+        .nav-links a{text-decoration:none;color:var(--dim);padding:6px 12px;border-radius:16px;font-size:0.82rem;font-weight:500;transition:all 0.25s}
+        .nav-links a:hover{color:#fff;background:rgba(255,255,255,0.05)}
+        .main{position:relative;z-index:1;max-width:var(--max-w);margin:0 auto;padding:0 18px 40px}
+        .sec-head{display:flex;align-items:center;gap:10px;margin:44px 0 14px}
+        .sec-head .icon{font-size:1.3rem;flex-shrink:0}
+        .sec-head h2{font-size:1.15rem;font-weight:800;letter-spacing:0.04em;color:#fff;white-space:nowrap}
+        .sec-head .line{flex:1;height:1px;margin-left:6px;background:linear-gradient(90deg,var(--border),transparent)}
+        .gf-cover{position:relative;border-radius:var(--radius);overflow:hidden;margin:20px 0;border:1px solid rgba(255,107,157,0.2);box-shadow:0 0 60px var(--pink-glow);background:var(--card)}
+        .gf-cover img{width:100%;display:block;object-fit:cover;max-height:70vh}
+        .gf-cover .cover-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(8,8,16,0.92));padding:40px 24px 22px;text-align:center}
+        .gf-cover .cover-label{display:inline-block;padding:4px 14px;border-radius:20px;background:rgba(255,107,157,0.15);color:var(--pink);border:1px solid rgba(255,107,157,0.25);font-weight:700;font-size:0.78rem;letter-spacing:0.08em;margin-bottom:8px}
+        .gf-cover .cover-name{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:900;letter-spacing:0.05em;color:#fff;margin-bottom:2px}
+        .gf-cover .cover-aka{font-size:1rem;color:var(--pink);font-weight:600;letter-spacing:0.06em}
+        .gf-cover .cover-quote{font-size:0.85rem;color:var(--dim);margin-top:4px;font-style:italic}
+        .gf-cover .lianxin-note{position:absolute;top:14px;right:16px;background:rgba(8,8,16,0.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);color:var(--gold);font-size:0.78rem;font-weight:600;letter-spacing:0.03em;max-width:60%;text-align:right;line-height:1.5}
+        .lx-card{background:var(--card);border:1px solid rgba(232,184,48,0.15);border-radius:var(--radius);padding:26px 22px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;transition:all 0.3s}
+        .lx-card:hover{border-color:rgba(232,184,48,0.35);box-shadow:0 8px 32px var(--gold-glow)}
+        .lx-card .lx-avatar-wrap{flex-shrink:0;text-align:center}
+        .lx-card .lx-avatar-wrap img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 0 28px var(--gold-glow)}
+        .lx-card .lx-avatar-wrap .lx-number{font-size:0.72rem;color:var(--gold);font-weight:700;letter-spacing:0.08em;margin-top:4px}
+        .lx-card .lx-info{flex:1;min-width:200px}
+        .lx-card .lx-info .lx-name{font-size:1.35rem;font-weight:900;letter-spacing:0.04em;color:#fff}
+        .lx-card .lx-info .lx-location{font-size:0.82rem;color:var(--dim);margin-bottom:8px}
+        .lx-card .lx-info .lx-bio{font-size:0.92rem;color:var(--text);line-height:1.8}
+        .lx-card .lx-info .lx-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+        .lx-card .lx-info .lx-tags span{padding:3px 10px;border-radius:14px;font-size:0.72rem;font-weight:600;letter-spacing:0.04em}
+        .tag-gold{background:rgba(232,184,48,0.1);color:var(--gold);border:1px solid rgba(232,184,48,0.2)}
+        .tag-pink{background:rgba(255,107,157,0.1);color:var(--pink);border:1px solid rgba(255,107,157,0.2)}
+        .tag-cyan{background:rgba(12,200,232,0.1);color:var(--cyan);border:1px solid rgba(12,200,232,0.2)}
+        .stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px}
+        .stat-row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:0.88rem}
+        .stat-label{width:82px;flex-shrink:0;color:var(--dim);font-weight:500;font-size:0.8rem;text-align:right}
+        .stat-bar-wrap{flex:1;height:7px;background:rgba(255,255,255,0.04);border-radius:4px;overflow:hidden}
+        .stat-bar{height:100%;border-radius:4px;transition:width 1.4s cubic-bezier(0.22,1,0.36,1)}
+        .stat-val{width:56px;flex-shrink:0;font-weight:700;font-size:0.82rem;text-align:left}
+        .bar-gold{background:linear-gradient(90deg,#8b6914,var(--gold),#f5d060)}
+        .bar-pink{background:linear-gradient(90deg,#a04060,var(--pink),#ff8db5)}
+        .bar-cyan{background:linear-gradient(90deg,#0a6e7e,var(--cyan))}
+        .bar-red{background:linear-gradient(90deg,#6b1a1a,var(--red))}
+        .bar-green{background:linear-gradient(90deg,#145a2e,var(--green))}
+        .stat-stamp{display:inline-block;margin-top:10px;padding:6px 16px;border:2px solid var(--red);border-radius:50px;color:var(--red);font-weight:800;font-size:0.75rem;letter-spacing:0.06em;transform:rotate(-3deg);opacity:0.85}
+        .scene-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-wrap:wrap}
+        .scene-card img{width:100%;max-width:340px;object-fit:cover;display:block}
+        .scene-card .scene-info{padding:22px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px}
+        .scene-card .scene-info .scene-badge{display:inline-block;padding:3px 10px;border-radius:14px;background:rgba(12,200,232,0.12);color:var(--cyan);font-weight:700;font-size:0.7rem;letter-spacing:0.08em;width:fit-content}
+        .scene-card .scene-info .scene-title{font-size:1.1rem;font-weight:800;color:#fff}
+        .scene-card .scene-info .scene-desc{font-size:0.88rem;color:var(--dim);line-height:1.7}
+        .couple-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+        .couple-grid .couple-item{border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--border);transition:all 0.3s}
+        .couple-grid .couple-item:hover{transform:scale(1.02);border-color:var(--pink);box-shadow:0 8px 24px var(--pink-glow)}
+        .couple-grid .couple-item img{width:100%;display:block;object-fit:cover;aspect-ratio:4/3}
+        .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+        .gallery .g-item{border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--border);transition:all 0.3s;cursor:pointer}
+        .gallery .g-item:hover{transform:scale(1.04);border-color:var(--gold);box-shadow:0 6px 20px rgba(0,0,0,0.5)}
+        .gallery .g-item img{width:100%;display:block;object-fit:cover;aspect-ratio:1}
+        .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+        .info-grid .info-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;cursor:pointer;transition:all 0.3s}
+        .info-grid .info-card:hover{transform:scale(1.03);box-shadow:0 8px 28px rgba(0,0,0,0.5)}
+        .info-grid .info-card img{width:100%;display:block;object-fit:contain}
+        .info-grid .info-card .info-cap{padding:10px 12px;font-size:0.78rem;color:var(--dim);text-align:center;background:var(--card2)}
+        .video-wrap{border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);box-shadow:0 8px 30px rgba(0,0,0,0.5)}
+        .video-wrap video{width:100%;display:block}
+        .video-byline{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;color:var(--dim);font-size:0.82rem}
+        .video-byline img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1px solid var(--border)}
+        .btn-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+        .btn{display:inline-flex;align-items:center;gap:7px;padding:11px 22px;border-radius:50px;font-weight:700;font-size:0.9rem;text-decoration:none;letter-spacing:0.03em;transition:all 0.28s cubic-bezier(0.175,0.885,0.32,1.275);border:none;cursor:pointer;color:#fff}
+        .btn:hover{transform:translateY(-3px)}
+        .btn:active{transform:translateY(1px)}
+        .btn-dy-lx{background:rgba(232,184,48,0.06);border:1.5px solid rgba(232,184,48,0.3);color:var(--gold);box-shadow:0 4px 14px var(--gold-glow)}
+        .btn-dy-lx:hover{box-shadow:0 10px 28px rgba(232,184,48,0.45)}
+        .btn-dy-gf{background:rgba(255,107,157,0.06);border:1.5px solid rgba(255,107,157,0.3);color:var(--pink);box-shadow:0 4px 14px var(--pink-glow)}
+        .btn-dy-gf:hover{box-shadow:0 10px 28px rgba(255,107,157,0.45)}
+        .btn-wx{background:rgba(46,204,113,0.06);border:1.5px solid rgba(46,204,113,0.3);color:var(--green);box-shadow:0 4px 14px rgba(46,204,113,0.18)}
+        .btn-wx:hover{box-shadow:0 10px 28px rgba(46,204,113,0.4)}
+        .faq-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 18px;margin:8px 0;display:flex;gap:12px;align-items:flex-start}
+        .faq-item .faq-q{color:var(--gold);font-weight:700;white-space:nowrap;font-size:0.9rem}
+        .faq-item .faq-a{color:var(--text);font-size:0.9rem;line-height:1.6}
+        .principles{background:var(--card);border:2px solid rgba(255,255,255,0.06);border-radius:var(--radius);padding:28px 22px;text-align:center}
+        .principles .pr-item{font-size:1.05rem;font-weight:800;letter-spacing:0.05em;color:#fff;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+        .principles .pr-item:last-child{border-bottom:none}
+        .principles .pr-item .pr-num{color:var(--gold);margin-right:6px}
+        .toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#1e1e36;color:#fff;padding:11px 26px;border-radius:50px;font-weight:600;font-size:0.88rem;z-index:9999;pointer-events:none;opacity:0;transition:opacity 0.35s;box-shadow:0 6px 20px rgba(0,0,0,0.5);border:1px solid var(--border)}
+        .toast.show{opacity:1}
+        .footer{text-align:center;padding:36px 0 24px;margin-top:40px;border-top:1px solid var(--border);color:var(--muted);font-size:0.78rem;line-height:1.8}
+        @media(max-width:600px){
+            .main{padding:0 10px 30px}
+            .nav-inner{padding:0 10px;height:46px}
+            .gf-cover .cover-overlay{padding:24px 14px 16px}
+            .gf-cover .lianxin-note{top:80px;right:8px;font-size:0.7rem;padding:6px 10px;max-width:75%}
+            .lx-card{flex-direction:column;text-align:center;padding:18px 14px}
+            .lx-card .lx-avatar-wrap img{width:90px;height:90px}
+            .lx-card .lx-info .lx-name{font-size:1.15rem}
+            .lx-card .lx-info .lx-tags{justify-content:center}
+            .stat-label{width:66px;font-size:0.72rem}
+            .stat-val{width:42px;font-size:0.74rem}
+            .scene-card{flex-direction:column}
+            .scene-card img{max-width:100%}
+            .couple-grid{grid-template-columns:1fr 1fr;gap:8px}
+            .gallery{grid-template-columns:repeat(3,1fr);gap:6px}
+            .info-grid{grid-template-columns:1fr 1fr}
+            .btn{padding:10px 16px;font-size:0.8rem}
+            .faq-item{flex-direction:column;gap:2px}
+            .principles .pr-item{font-size:0.9rem}
+        }
+    </style>
+</head>
+<body>
+<nav class="nav"><div class="nav-inner"><div class="nav-logo">连鑫 · LX</div><ul class="nav-links"><li><a href="#gf">女友</a></li><li><a href="#lx">档案</a></li><li><a href="#social">联络</a></li></ul></div></nav>
+<div class="main">
+
+    <!-- 💖 巨幅女友封面 -->
+    <section id="gf"><div class="gf-cover">
+        <img src="庄/微信图片_20260610201327_100_266.jpg" alt="福清赵露思" loading="eager">
+        <div class="lianxin-note">✍️ 连鑫注：<br>我女朋友，福清赵露思。<br>别问怎么追到的，天赋。</div>
+        <div class="cover-overlay"><div class="cover-label">💖 连鑫の官方认证女友</div><div class="cover-name">福 清 赵 露 思</div><div class="cover-aka">🌟 颜值与气质双重在线</div><div class="cover-quote">她是连鑫唯一承认的弱点</div></div>
+    </div>
+    <div style="text-align:center;margin-top:10px;"><a href="https://www.douyin.com/user/MS4wLjABAAAAi6BlR-jOaejVWC1JCLfqQWHTHAXQQFs9PRFa7rrD34I" target="_blank" rel="noopener" class="btn btn-dy-gf" style="font-size:1rem;padding:13px 28px;">🎵 去她抖音逛逛</a><p style="color:var(--muted);font-size:0.7rem;margin-top:4px;">点击直接跳转 · 懂的人都懂</p></div></section>
+
+    <!-- 🪪 连鑫档案 -->
+    <section id="lx"><div class="sec-head"><span class="icon">🪪</span><h2>个人档案</h2><span class="line"></span></div>
+    <div class="lx-card"><div class="lx-avatar-wrap"><img src="d404b4d8e395fb3c3ec0f90b464f493b.JPG" alt="连鑫" loading="lazy"><div class="lx-number">#2005</div></div>
+    <div class="lx-info"><div class="lx-name">连鑫 LIAN XIN</div><div class="lx-location">📍 福建福州 · 仓山出品 · 原厂非代工</div>
+    <div class="lx-bio">福州仓山，2005。其他的不用多介绍，<em style="color:var(--gold);font-style:normal;">懂的人都懂</em>。不懂的，也没必要懂。体育生的浪漫不是送花，是训练完还有力气帮你弹脸上的虫子。</div>
+    <div class="lx-tags"><span class="tag-gold">🏃 体育生</span><span class="tag-pink">🤡 很装逼的人</span><span class="tag-cyan">📍 仓山</span><span style="background:rgba(231,76,60,0.1);color:var(--red);border:1px solid rgba(231,76,60,0.2);padding:3px 10px;border-radius:14px;font-size:0.72rem;font-weight:600;">📏 &lt;178cm</span></div></div></div></section>
+
+    <!-- 🏀 数据面板 -->
+    <div class="sec-head"><span class="icon">🏀</span><h2>球员数据</h2><span class="line"></span></div>
+    <div class="stat-card">
+        <div class="stat-row"><span class="stat-label">装逼指数</span><span class="stat-bar-wrap"><span class="stat-bar bar-gold" style="width:96%"></span></span><span class="stat-val" style="color:var(--gold)">96%</span></div>
+        <div class="stat-row"><span class="stat-label">身高水分</span><span class="stat-bar-wrap"><span class="stat-bar bar-red" style="width:78%"></span></span><span class="stat-val" style="color:var(--red)">≈178?</span></div>
+        <div class="stat-row"><span class="stat-label">体育生素养</span><span class="stat-bar-wrap"><span class="stat-bar bar-cyan" style="width:88%"></span></span><span class="stat-val" style="color:var(--cyan)">88%</span></div>
+        <div class="stat-row"><span class="stat-label">嘴硬程度</span><span class="stat-bar-wrap"><span class="stat-bar bar-pink" style="width:99%"></span></span><span class="stat-val" style="color:var(--pink)">MAX</span></div>
+        <div class="stat-row"><span class="stat-label">低调指数</span><span class="stat-bar-wrap"><span class="stat-bar bar-green" style="width:0%"></span></span><span class="stat-val" style="color:var(--green)">0%</span></div>
+        <div class="stat-row"><span class="stat-label">被讨厌的勇气</span><span class="stat-bar-wrap"><span class="stat-bar bar-gold" style="width:100%"></span></span><span class="stat-val" style="color:var(--gold)">∞</span></div>
+        <div style="text-align:center;margin-top:8px;"><span class="stat-stamp">🏅 国家一级装逼运动员</span></div>
+    </div>
+
+    <!-- 🌟 名场面 -->
+    <div class="sec-head"><span class="icon">🌟</span><h2>名场面</h2><span class="line"></span></div>
+    <div class="scene-card"><img src="庄/微信图片_20260610201056_99_266.jpg" alt="弹虫子" loading="lazy"><div class="scene-info"><span class="scene-badge">📸 经典永流传</span><div class="scene-title">虫子终结者</div><div class="scene-desc">别被体育生外表骗了，这个男人会在女朋友脸上有虫子的时候，<em style="color:var(--pink);font-style:normal;">徒手弹走</em>。<br>虫子我都能弹，还有什么搞不定的。</div></div></div>
+
+    <!-- 👩‍❤️‍👨 合照 -->
+    <div class="sec-head"><span class="icon">👩‍❤️‍👨</span><h2>我们</h2><span class="line"></span></div>
+    <div class="couple-grid"><div class="couple-item"><img src="庄/微信图片_20260610201026_98_266.jpg" alt="合照" loading="lazy"></div><div class="couple-item"><img src="IMG_5984.JPG" alt="合照" loading="lazy"></div></div>
+    <p style="text-align:center;color:var(--dim);font-size:0.78rem;margin-top:6px;">"见面第一天就知道，她逃不掉了。"</p>
+
+    <!-- ❓ FAQ -->
+    <div class="sec-head"><span class="icon">❓</span><h2>别人问他的</h2><span class="line"></span></div>
+    <div class="faq-item"><span class="faq-q">Q：你多高？</span><span class="faq-a">你猜。</span></div>
+    <div class="faq-item"><span class="faq-q">Q：为什么叫"很装逼的人"？</span><span class="faq-a">因为不装逼的人说不出"最烦装逼的人"这种话。</span></div>
+    <div class="faq-item"><span class="faq-q">Q：女朋友哪里找的？</span><span class="faq-a">天赋问题，超纲了。</span></div>
+    <div class="faq-item"><span class="faq-q">Q：最大的缺点？</span><span class="faq-a">太诚实。比如刚才那句"天赋问题"——是真的。</span></div>
+
+    <!-- 🎴 八字 -->
+    <div class="sec-head"><span class="icon">🪐</span><h2>八字命盘</h2><span class="line"></span></div>
+    <div class="info-grid"><div class="info-card" onclick="this.querySelector('img').requestFullscreen?.().catch(()=>{})"><img src="微信图片_20260610193159_94_266.jpg" alt="八字" loading="lazy"><div class="info-cap">📜 命盘资料 ① · 点击放大</div></div><div class="info-card" onclick="this.querySelector('img').requestFullscreen?.().catch(()=>{})"><img src="微信图片_20260610193200_95_266.jpg" alt="八字" loading="lazy"><div class="info-cap">📜 命盘资料 ② · 点击放大</div></div></div>
+    <p style="text-align:center;color:var(--muted);font-size:0.75rem;margin-top:8px;">2005年3月19日 · 福建福州仓山 · 生肖鸡 🐓 · 双鱼座 ♓<br><em style="color:var(--gold);">命里有时终须有，命里无时我来凑。</em></p>
+
+    <!-- 🎵 抖音 -->
+    <section id="social"><div class="sec-head"><span class="icon">🎵</span><h2>抖音情报中心</h2><span class="line"></span></div>
+    <div class="info-grid"><div style="text-align:center;"><div class="info-card" style="margin-bottom:8px;"><img src="微信图片_20260610203931_101_266.jpg" alt="连鑫抖音" loading="lazy"></div><a href="https://www.douyin.com/user/MS4wLjABAAAA-GU9zzdFwh3DZxJZb8FxfoKYP43wyrLnykmHMvLi7sI" target="_blank" rel="noopener" class="btn btn-dy-lx">🔥 连鑫的抖音</a></div><div style="text-align:center;"><div class="info-card" style="margin-bottom:8px;"><img src="微信图片_20260610203932_102_266.jpg" alt="女友抖音" loading="lazy"></div><a href="https://www.douyin.com/user/MS4wLjABAAAAi6BlR-jOaejVWC1JCLfqQWHTHAXQQFs9PRFa7rrD34I" target="_blank" rel="noopener" class="btn btn-dy-gf">💖 福清赵露思的抖音</a></div></div></section>
+
+    <!-- 🎬 视频 -->
+    <div class="sec-head"><span class="icon">🎬</span><h2>我们一起拍的</h2><span class="line"></span></div>
+    <div class="video-wrap"><video controls preload="metadata" poster="庄/微信图片_20260610201327_100_266.jpg"><source src="965.MP4" type="video/mp4"></video></div>
+    <div class="video-byline"><img src="d404b4d8e395fb3c3ec0f90b464f493b.JPG" alt="连鑫"><span>导演：连鑫</span><span style="color:var(--pink);">|</span><img src="庄/微信图片_20260610201327_100_266.jpg" alt="女友"><span>女主角：福清赵露思</span></div>
+
+    <!-- 📸 更多影像 -->
+    <div class="sec-head"><span class="icon">📸</span><h2>更多影像</h2><span class="line"></span></div>
+    <div class="gallery"><div class="g-item"><img src="d404b4d8e395fb3c3ec0f90b464f493b(1).JPG" alt="photo" loading="lazy"></div><div class="g-item"><img src="IMG_0983.JPG" alt="photo" loading="lazy"></div><div class="g-item"><img src="IMG_4927.JPG" alt="photo" loading="lazy"></div><div class="g-item"><img src="IMG_1643.JPG" alt="photo" loading="lazy"></div><div class="g-item"><img src="IMG_6038.JPG" alt="photo" loading="lazy"></div><div class="g-item"><img src="庄/微信图片_20260610201026_98_266.jpg" alt="photo" loading="lazy"></div></div>
+
+    <!-- ⚖️ 三大原则 -->
+    <div class="sec-head"><span class="icon">⚖️</span><h2>连鑫の三大原则</h2><span class="line"></span></div>
+    <div class="principles"><div class="pr-item"><span class="pr-num">一、</span>女朋友永远是对的</div><div class="pr-item"><span class="pr-num">二、</span>身高这件事不许问</div><div class="pr-item"><span class="pr-num">三、</span>最烦装逼的人——但我不是装，我是真牛逼</div></div>
+
+    <!-- 💬 微信 -->
+    <div class="sec-head"><span class="icon">💬</span><h2>加个微信</h2><span class="line"></span></div>
+    <div style="text-align:center;"><p style="font-size:1.4rem;font-weight:900;letter-spacing:0.06em;color:#fff;margin-bottom:8px;">lxzpxlx</p><button class="btn btn-wx" onclick="copyWechat()" style="font-size:1rem;padding:13px 28px;">📋 一键复制微信号</button><p style="color:var(--muted);font-size:0.72rem;margin-top:6px;">加不加随你，反正我女朋友已经够好看了。</p></div>
+
+    <div class="footer"><p>© 2026 连鑫 · 体育生 · 国家一级装逼运动员 · 福清赵露思官方指定男友</p><p style="margin-top:2px;">"保持好奇，持续创造" ✨</p><p style="color:var(--muted);font-size:0.7rem;margin-top:6px;">🏃 仓山出品 · 原厂非代工 · 身高成谜 · 嘴硬心软 · 唯一弱点是女朋友</p></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function copyWechat(){const id='lxzpxlx';navigator.clipboard.writeText(id).then(()=>{toast('✅ 微信号 lxzpxlx 已复制！')}).catch(()=>{const ta=document.createElement('textarea');ta.value=id;ta.style.cssText='position:fixed;opacity:0;';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);toast('✅ 微信号已复制！')})}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._tid);t._tid=setTimeout(()=>t.classList.remove('show'),2500)}
+(function(){const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);if(isMobile){document.querySelectorAll('a[href*="douyin.com/user/"]').forEach(link=>{link.addEventListener('click',function(e){e.preventDefault();const webUrl=this.href;const uidMatch=webUrl.match(/\/user\/(.+)/);if(!uidMatch)return;const appUrl='snssdk1128://user/profile/'+uidMatch[1];const start=Date.now();window.location.href=appUrl;setTimeout(()=>{if(Date.now()-start<2200){window.location.href=webUrl}},2000)})})}})();
+const obs=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.querySelectorAll('.stat-bar').forEach(bar=>{const w=bar.style.width;bar.style.width='0%';requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.width=w}))});obs.unobserve(entry.target)}})},{threshold:0.3});document.querySelectorAll('.stat-card').forEach(c=>obs.observe(c));
+document.addEventListener('click',function(e){const emojis=['✨','🌟','💫','🏃','🤡','💖','🏅','🔥','⚡','🎭'];for(let i=0;i<8;i++){const p=document.createElement('div');p.textContent=emojis[Math.floor(Math.random()*emojis.length)];p.style.cssText='position:fixed;pointer-events:none;z-index:99999;font-size:1.1rem;left:'+e.clientX+'px;top:'+e.clientY+'px;transition:all 0.7s ease-out;opacity:1;transform:translate(0,0) scale(1);';document.body.appendChild(p);requestAnimationFrame(()=>{p.style.transform='translate('+(Math.random()-0.5)*140+'px,'+(Math.random()-0.5)*140+'px) scale(0)';p.style.opacity='0'});setTimeout(()=>p.remove(),750)}});
+console.log('%c🪪 连鑫 · 个人档案 · 绝密','font-size:22px;color:#e8b830;font-weight:bold;');console.log('%c"最烦装逼的人" — 他自己说的','font-size:12px;color:#ff6b9d;font-style:italic;');
+</script>
+</body>
+</html>
